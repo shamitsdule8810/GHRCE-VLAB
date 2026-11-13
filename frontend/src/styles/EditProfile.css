@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.edit-profile-page {
+  min-height: 100vh;
+  background: #faf8fc;
+  font-family: 'Poppins', sans-serif;
+}
+
+.edit-profile-nav {
+  background: #1e1033;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.edit-profile-back {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+.edit-profile-back:hover { color: #f5821f; }
+
+.edit-profile-nav-title {
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.edit-profile-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.edit-profile-card {
+  background: white;
+  border-radius: 14px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 15px 40px rgba(30, 16, 51, 0.08);
+  border: 1px solid #e6dcef;
+}
+
+.edit-profile-card .form-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e1033;
+  margin-bottom: 0.3rem;
+}
+
+.edit-profile-card .form-subtitle {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.edit-profile-loading {
+  color: #888;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.edit-profile-card .form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #e6dcef;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  background: #faf8fc;
+  transition: all 0.2s;
+  outline: none;
+  cursor: pointer;
+}
+
+.edit-profile-card .form-group select:focus {
+  border-color: #5b2c8f;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(91, 44, 143,0.1);
+}
+
+.edit-profile-card .form-group input:disabled {
+  background: #f1eef5;
+  color: #999;
+  cursor: not-allowed;
+}
