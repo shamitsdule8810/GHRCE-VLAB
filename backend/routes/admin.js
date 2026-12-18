@@ -1,7 +1,7 @@
 const express = require('express');
 const router  = express.Router();
 const User       = require('../models/User');
-const Subject    = require('../models/Subject');
+const Subject    = require('../models/subject');
 const Experiment = require('../models/Experiment');
 const { verifyToken, adminOnly } = require('../middleware/auth');
 

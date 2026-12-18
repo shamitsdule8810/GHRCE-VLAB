@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const Subject = require('../models/Subject');
+const Subject = require('../models/subject');
 const Experiment = require('../models/Experiment');
 
 // Get all subjects by branch

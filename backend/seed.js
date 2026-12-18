@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 require('dotenv').config();
-const Subject = require('./models/Subject');
+const Subject = require('./models/subject');
 const Experiment = require('./models/Experiment');
 
 const subjects = [
