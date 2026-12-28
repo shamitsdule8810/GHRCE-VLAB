@@ -39,8 +39,11 @@ export default function ConvolutionVisualizer({ x, h }) {
     return () => ro.disconnect();
   }, []);
 
-  // Reset to step 0 whenever the sequences themselves change
-  useEffect(() => { setStep(0); setPlaying(false); }, [x.join(','), h.join(',')]);
+  // Reset to step 0 whenever the sequences themselves change. Compared by value,
+  // because callers may pass new arrays with the same samples on each render.
+  const xKey = x.join(',');
+  const hKey = h.join(',');
+  useEffect(() => { setStep(0); setPlaying(false); }, [xKey, hKey]);
 
   // Ease animN toward the target n whenever `step` changes
   useEffect(() => {

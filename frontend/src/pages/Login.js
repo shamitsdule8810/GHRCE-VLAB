@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import LogoCubeCanvas from '../components/LogoCubeCanvas';
+import { BASE } from '../api';
 import '../styles/Login.css';
 
-const API = 'http://localhost:5000/api/auth';
+const API = `${BASE}/auth`;
 
 export default function Login() {
   const [tab, setTab]           = useState('login');

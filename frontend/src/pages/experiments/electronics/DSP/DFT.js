@@ -755,7 +755,7 @@ function MathSimulation() {
     setSelK(k => (k < x.length ? k : 0));
   }, []);
 
-  useEffect(() => { run(inputStr); /* eslint-disable-next-line */ }, []);
+  useEffect(() => { run(inputStr); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handlePreset = (type) => {
     setInputType(type);

@@ -163,7 +163,7 @@ function MathSimulation() {
     setResult({ x, h, y });
   }, [xInput, hInput]);
 
-  React.useEffect(() => { runSimulation(); /* eslint-disable-next-line */ }, []);
+  React.useEffect(() => { runSimulation(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>

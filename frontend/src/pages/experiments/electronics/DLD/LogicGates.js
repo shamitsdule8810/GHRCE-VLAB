@@ -423,7 +423,7 @@ function ExpressionEvaluator() {
     }
   };
 
-  useEffect(() => { run(); /* eslint-disable-next-line */ }, []);
+  useEffect(() => { run(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="dsp-card" style={{ marginTop: 0 }}>

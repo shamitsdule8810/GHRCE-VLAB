@@ -287,6 +287,7 @@ function simulate(comps, wires, power, overrides) {
 
   let stable = false;
   for (let it = 0; it < 60; it++) {
+    const prev = out;
     const next = {};
     comps.forEach((c) => {
       if (c.type === 'SWITCH') {
@@ -298,12 +299,12 @@ function simulate(comps, wires, power, overrides) {
       } else if (GATE_FN[c.type]) {
         const ins = DEFS[c.type].pins.filter((p) => p.dir === 'in').map((p) => {
           const s = src[`${c.id}:${p.id}`];
-          return s === undefined ? null : (out[s] === undefined ? null : out[s]);
+          return s === undefined ? null : (prev[s] === undefined ? null : prev[s]);
         });
         next[`${c.id}:y`] = GATE_FN[c.type](...ins);
       }
     });
-    stable = Object.keys(next).every((k) => next[k] === out[k]);
+    stable = Object.keys(next).every((k) => next[k] === prev[k]);
     out = next;
     if (stable) break;
   }
@@ -714,7 +715,7 @@ function CircuitEditor({
   useEffect(() => { setAnalysis(null); }, [comps.length, wires.length]);
 
   // tell the parent whenever the circuit (not just positions) changes
-  useEffect(() => { if (onChange) onChange(comps, wires); /* eslint-disable-next-line */ }, [comps, wires]);
+  useEffect(() => { if (onChange) onChange(comps, wires); }, [comps, wires]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // load a circuit requested by the parent (e.g. “Show solution”, “Reset mission”)
   const lastLoad = useRef(loadRequest ? loadRequest.token : null);
