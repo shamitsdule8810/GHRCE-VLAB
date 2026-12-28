@@ -263,7 +263,7 @@ function MissionWorkspace({ c, onStars }) {
 
   const solved = check.state === 'solved' && !shown;
   const stars = solved ? starsFor(check.gatesUsed, c.par) : 0;
-  useEffect(() => { if (solved) onStars(c.id, stars); /* eslint-disable-next-line */ }, [solved, stars]);
+  useEffect(() => { if (solved) onStars(c.id, stars); }, [solved, stars]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const reset = () => {
     token.current += 1;

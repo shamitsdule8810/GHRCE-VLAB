@@ -727,7 +727,7 @@ function MathSimulation() {
     setSelN(n => (n < N ? n : 0));
   }, []);
 
-  useEffect(() => { run(xInput, hInput, nMode, customN); /* eslint-disable-next-line */ }, []);
+  useEffect(() => { run(xInput, hInput, nMode, customN); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const applyPreset = (p) => {
     setPresetKey(p.key);

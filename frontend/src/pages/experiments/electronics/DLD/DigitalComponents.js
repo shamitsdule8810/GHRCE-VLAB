@@ -816,7 +816,7 @@ function ResistorCalculator() {
     });
   };
 
-  React.useEffect(() => { calculate(); /* eslint-disable-next-line */ }, []);
+  React.useEffect(() => { calculate(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="dsp-card">
@@ -887,7 +887,7 @@ function LedResistorCalculator() {
     setResult({ Vs, Vf, If, VR, R, Rstd, Iactual, P });
   };
 
-  React.useEffect(() => { calculate(); /* eslint-disable-next-line */ }, []);
+  React.useEffect(() => { calculate(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>

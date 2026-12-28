@@ -14,8 +14,6 @@ const sectionIcons = {
   References: '📚',
 };
 
-const sections = ['Aim', 'Theory', 'Procedure', 'Pretest', 'Simulation', 'Posttest', 'References'];
-
 // ── Aim Section ─────────────────────────────────────
 function AimSection({ aim, apparatus, onNext }) {
   return (

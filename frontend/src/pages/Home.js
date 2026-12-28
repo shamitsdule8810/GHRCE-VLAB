@@ -99,7 +99,7 @@ export default function Home() {
   <ul className="navbar-links">
     {['Home','About','Experiments','Contact'].map((item,i) => (
       <li key={i}>
-        <a href={item === 'Experiments' ? '#experiments' : '#'}
+        <a href={item === 'Experiments' ? '#experiments' : '#top'}
            className={item === 'Home' ? 'active' : ''}
            onClick={item === 'Experiments' ? (e) => {
              e.preventDefault();
@@ -132,7 +132,7 @@ export default function Home() {
       animate={{ opacity:1, y:0 }}
       exit={{ opacity:0, y:-10 }}>
       {['Home','Experiments'].map((item,i) => (
-        <a key={i} href="#"
+        <a key={i} href="#top"
            onClick={() => {
              setMenuOpen(false);
              if(item === 'Experiments') document.getElementById('experiments').scrollIntoView({ behavior:'smooth' });
@@ -144,7 +144,7 @@ export default function Home() {
         <>
           <a href="/dashboard" onClick={() => setMenuOpen(false)}>Student Dashboard</a>
           <a href="/edit-profile" onClick={() => setMenuOpen(false)}>Edit Profile</a>
-          <a href="#" onClick={() => {
+          <a href="#top" onClick={() => {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
             window.location.href = '/';
@@ -352,18 +352,18 @@ export default function Home() {
           <div className="footer-col">
             <h4>Quick Links</h4>
             <ul>
-              <li><a href="#">Home</a></li>
+              <li><a href="#top">Home</a></li>
               <li><a href="#experiments">Experiments</a></li>
               <li><a href={user ? "/dashboard" : "/login"}>{user ? "Dashboard" : "Login"}</a></li>
-              <li><a href="#">Contact</a></li>
+              <li><a href="#top">Contact</a></li>
             </ul>
           </div>
           <div className="footer-col">
             <h4>Get In Touch</h4>
             <ul>
-              <li><a href="#">📧 ghrce@raisoni.net</a></li>
-              <li><a href="#">📞 0712-123456</a></li>
-              <li><a href="#">📍 GHRCE, Nagpur</a></li>
+              <li><a href="#top">📧 ghrce@raisoni.net</a></li>
+              <li><a href="#top">📞 0712-123456</a></li>
+              <li><a href="#top">📍 GHRCE, Nagpur</a></li>
             </ul>
           </div>
         </div>

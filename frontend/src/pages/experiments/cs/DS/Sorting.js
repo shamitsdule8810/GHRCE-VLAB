@@ -140,7 +140,7 @@ export default function Sorting() {
     setStepLogs([]);
   }, [arraySize, algorithm, generateSteps]);
 
-  useEffect(() => { reset(); }, [algorithm, arraySize]);
+  useEffect(() => { reset(); }, [reset]);
 
   // Play animation
   useEffect(() => {
